@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A 3x3 grid of rounded squares, one of them hollow: a placeholder waiting for its icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#7FD1FF" android:pathData="M34,34h10v10h-10z M49,34h10v10h-10z M64,34h10v10h-10z M34,49h10v10h-10z M64,49h10v10h-10z M34,64h10v10h-10z M49,64h10v10h-10z M64,64h10v10h-10z" />
+    <path android:strokeColor="#7FD1FF" android:strokeWidth="2" android:pathData="M50,50h8v8h-8z" />
+</vector>

@@ -1,0 +1,2 @@
+rootProject.name = 'lean-launcher'
+include ':app'
