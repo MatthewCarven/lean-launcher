@@ -294,7 +294,7 @@ public class HomeActivity extends Activity
         pm.getMenu().add(0, MENU_DROP, 2, "Drop icons from memory (test)");
         pm.getMenu().add(0, MENU_STATS, 3, "Icon cache stats");
         pm.getMenu().add(0, MENU_REFRESH, 4, "Refresh all icons");
-        pm.getMenu().add(0, MENU_BADGES, 5, "Badge access");
+        if (badgesBuiltIn()) pm.getMenu().add(0, MENU_BADGES, 5, "Badge access");
         pm.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case MENU_INFO:
@@ -339,6 +339,16 @@ public class HomeActivity extends Activity
                     + c.fromDisk.get() + " from file, " + c.fromSystem.get() + " from system";
             main.post(() -> Toast.makeText(this, msg, Toast.LENGTH_LONG).show());
         });
+    }
+
+    /** False when the manifest leaves BadgeListener out (build 2 does, for the install test). */
+    private boolean badgesBuiltIn() {
+        try {
+            getPackageManager().getServiceInfo(new ComponentName(this, BadgeListener.class), 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     private void openBadgeAccess() {

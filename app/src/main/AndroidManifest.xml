@@ -37,8 +37,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Counts notifications per app for the badges. Off until you allow it in
-             Settings > Notification access. -->
+        <!-- Badges are off in build 2 while we test whether the notification
+             listener is what stops the install. BadgeListener.java is still in
+             the app; to bring badges back, put this service back in:
+
         <service
             android:name=".BadgeListener"
             android:exported="true"
@@ -48,5 +50,6 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+        -->
     </application>
 </manifest>
