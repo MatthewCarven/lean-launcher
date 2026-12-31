@@ -2,6 +2,7 @@ package net.iderror.leanlauncher;
 
 import android.app.Activity;
 import android.app.ActivityOptions;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -332,12 +333,24 @@ public class HomeActivity extends Activity
     private void showStats() {
         IconCache c = lean.icons;
         lean.icons.worker().execute(() -> {
-            String msg = "Cache file: " + lean.pack.count() + " icons, "
-                    + (lean.pack.fileBytes() / 1024) + " KB (" + (lean.pack.deadBytes() / 1024) + " KB unused)\n"
-                    + "In memory: " + c.inMemory() + " icons, " + (c.memoryBytes() / 1024) + " KB\n"
-                    + "Since start: " + c.fromMemory.get() + " from memory, "
-                    + c.fromDisk.get() + " from file, " + c.fromSystem.get() + " from system";
-            main.post(() -> Toast.makeText(this, msg, Toast.LENGTH_LONG).show());
+            String msg = "Cache file\n"
+                    + "  " + lean.pack.count() + " icons, " + (lean.pack.fileBytes() / 1024) + " KB"
+                    + " (" + (lean.pack.deadBytes() / 1024) + " KB unused)\n\n"
+                    + "In memory\n"
+                    + "  " + c.inMemory() + " icons, " + (c.memoryBytes() / 1024) + " KB\n\n"
+                    + "Icons served since the launcher started\n"
+                    + "  " + c.fromMemory.get() + " from memory\n"
+                    + "  " + c.fromDisk.get() + " from the cache file\n"
+                    + "  " + c.fromSystem.get() + " from the system";
+            // A dialog, not a toast: a toast cuts this to two lines.
+            main.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setTitle("Icon cache stats")
+                        .setMessage(msg)
+                        .setPositiveButton("OK", null)
+                        .show();
+            });
         });
     }
 
