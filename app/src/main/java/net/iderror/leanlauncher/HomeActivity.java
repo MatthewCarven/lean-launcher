@@ -354,7 +354,7 @@ public class HomeActivity extends Activity
         });
     }
 
-    /** False when the manifest leaves BadgeListener out (build 2 does, for the install test). */
+    /** False when the manifest leaves BadgeListener out, as builds 2 and 3 do. */
     private boolean badgesBuiltIn() {
         try {
             getPackageManager().getServiceInfo(new ComponentName(this, BadgeListener.class), 0);

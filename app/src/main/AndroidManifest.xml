@@ -37,10 +37,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Badges are off in build 2 while we test whether the notification
-             listener is what stops the install. BadgeListener.java is still in
-             the app; to bring badges back, put this service back in:
-
+        <!-- Counts notifications per app for the badges. Off until you allow it in
+             Settings > Notification access. Play Protect may block installs of
+             apps that declare this when they come from a browser or file manager;
+             adb install is not one of those sources. -->
         <service
             android:name=".BadgeListener"
             android:exported="true"
@@ -50,6 +50,5 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
-        -->
     </application>
 </manifest>
